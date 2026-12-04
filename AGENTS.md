@@ -16,15 +16,14 @@
 
 ## Verification
 
-Use the repository's locked environment and checks:
+Use the repository's containerized verification commands:
 
 ```sh
-uv sync --locked --dev
-uv run ruff check .
-uv run pytest
+COMPOSE_DISABLE_ENV_FILE=1 python3 scripts/test_compose_contract.py
+COMPOSE_DISABLE_ENV_FILE=1 docker compose -p ai-check-local run --build --rm --no-deps ai-check
 ```
 
-Do not disable checks or weaken assertions to obtain a pass.
+The repository uses pinned requirements files, not `uv.lock`. Do not disable checks or weaken assertions to obtain a pass.
 
 ## Git and delivery
 
