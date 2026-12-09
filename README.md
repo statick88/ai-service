@@ -56,6 +56,14 @@ Run the development Compose contract check (it uses Python's standard library an
 COMPOSE_DISABLE_ENV_FILE=1 python3 scripts/test_compose_contract.py
 ```
 
+Run the CI workflow contract check locally:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_ci_workflow_contract.py
+```
+
+It checks narrow, public workflow text invariants: CI is invoked for every pull request without path suppression, uses read-only checkout credentials, and retains the fail-closed Compose lint/type/test and health-only runtime path. It does not prove arbitrary YAML semantics, configure branch protection, or approve business behavior.
+
 Run the complete lint, type, and test suite in its immutable check container:
 
 ```bash
