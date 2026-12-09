@@ -25,6 +25,8 @@ jobs:
         run: COMPOSE_DISABLE_ENV_FILE=1 docker compose -f compose.yaml config --quiet
       - name: Validate development Compose contract
         run: COMPOSE_DISABLE_ENV_FILE=1 python3 scripts/test_compose_contract.py
+      - name: Validate CI workflow contract
+        run: PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_ci_workflow_contract.py
       - name: Run lint, type checks, and tests in Docker Compose
         run: COMPOSE_DISABLE_ENV_FILE=1 docker compose -p ai-ci-check -f compose.yaml run --build --rm --no-deps ai-check
       - name: Start runtime and wait for health
