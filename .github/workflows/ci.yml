@@ -31,12 +31,11 @@ jobs:
         env:
           AI_SERVICE_PORT: "18080"
         run: COMPOSE_DISABLE_ENV_FILE=1 docker compose -p ai-ci-runtime -f compose.yaml up --build --wait --wait-timeout 180 ai-service
-      - name: Verify exact health response
-        run: >-
-          python3 -c "from urllib.request import urlopen;
-          response = urlopen('http://127.0.0.1:18080/health');
-          assert response.status == 200;
-          assert response.read() == b'{\"status\":\"ok\"}'"
+      - name: Run real HTTP health integration tests
+        env:
+          AI_SERVICE_PORT: "18080"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 integration/test_health_http.py
       - name: Show runtime logs on failure
         if: failure()
         run: COMPOSE_DISABLE_ENV_FILE=1 docker compose -p ai-ci-runtime -f compose.yaml logs --no-color --tail 80 ai-service
