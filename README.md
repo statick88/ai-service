@@ -62,7 +62,7 @@ Run the complete lint, type, and test suite in its immutable check container:
 COMPOSE_DISABLE_ENV_FILE=1 docker compose -p ai-check-local run --build --rm --no-deps ai-check
 ```
 
-The check runs Ruff, strict mypy, and pytest. It verifies this baseline; it is not a guarantee against every regression in functionality that does not exist yet.
+The check runs Ruff, strict mypy, and pytest. It verifies this baseline; it is not a guarantee against every regression in functionality that does not exist yet. For the baseline HTTP unit, functional, and real-service integration checks, see [the testing guide](docs/testing/baseline-http.md).
 
 ## Pull requests and CI
 
