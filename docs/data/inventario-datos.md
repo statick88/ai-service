@@ -24,9 +24,12 @@ datos, reglas de negocio o métricas.
 - **Fuera de alcance:** datos externos al proyecto, sistemas privados de la empresa y
   cualquier dato que no esté respaldado por la evidencia anterior.
 
-No existen datos semilla, fixtures cargados ni exportaciones de registros reales en el
-backend. El inventario describe **campos disponibles en el esquema**, no volumen ni
-contenido de datos.
+En las fuentes del backend revisadas en el commit indicado no se identificaron datos
+semilla, fixtures cargados ni exportaciones de registros reales. El inventario describe
+**campos declarados en ese snapshot**, no volumen ni contenido de bases desplegadas;
+no permite inferir que no existan registros en producción. Las relaciones con el objetivo
+son candidatas: `quantity` no constituye demanda de negocio aprobada mientras D-02 siga
+pendiente.
 
 ## Convenciones de estado
 
@@ -56,14 +59,14 @@ carga programada. Por eso la tabla no repite esta columna.
 
 ## Datos candidatos sin evidencia (PENDIENTES)
 
-Estos datos son los que normalmente necesita un recomendador de abastecimiento. **No
-existen en el backend actual** y, según el registro de requisitos, su existencia y
-significado dependen de decisiones aún no tomadas. Se marcan como pendientes y no deben
-usarse ni simularse como disponibles.
+Estos datos candidatos no están declarados en el DDL ni documentados en las fuentes
+revisadas de ese snapshot. Esto no acredita su inexistencia en otros sistemas o en
+producción ni autoriza su uso. Según el registro de requisitos, su disponibilidad y
+significado siguen pendientes de decisión; no deben usarse ni simularse como disponibles.
 
 Para estos datos, la **fuente** es "ninguna identificada" y la **periodicidad conocida** es
-"desconocida", porque no existen en el backend. La **restricción de uso** es la misma para
-todos: no usarlos ni simularlos hasta que se valide la duda indicada en cada fila.
+"desconocida" en las fuentes revisadas. La **restricción de uso** es la misma para todos:
+no usarlos ni simularlos hasta que se valide la duda indicada en cada fila.
 
 | Dato candidato | Fuente | Periodicidad conocida | Restricción de uso | Evidencia de ausencia | Duda de validación | Estado |
 |---|---|---|---|---|---|---|
