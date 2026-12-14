@@ -68,7 +68,7 @@ The check runs Ruff, strict mypy, and pytest. It verifies this baseline; it is n
 
 For the authorized synthetic-only, atomic batch validation command and reproducible examples, see [the preparation guide](docs/data/preparacion-sintetica.md). It does not implement recommendations or authorize real data.
 
-The [approved academic design](docs/design/recomendador-academico.md) specifies a synthetic counting exercise and baseline for issue #4. It is documentation only, not an implemented recommender or an operational backend contract.
+The [approved academic design](docs/design/recomendador-academico.md) specifies a synthetic counting exercise and baseline for issue #4. The [nontrained academic CLI](docs/design/ejecucion-prototipo-academico.md) implements that exercise for issue #5 with an actual reproducible reference record. Neither defines an operational backend contract or trained model.
 
 ## Pull requests and CI
 
