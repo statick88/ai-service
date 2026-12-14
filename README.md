@@ -64,6 +64,10 @@ COMPOSE_DISABLE_ENV_FILE=1 docker compose -p ai-check-local run --build --rm --n
 
 The check runs Ruff, strict mypy, and pytest. It verifies this baseline; it is not a guarantee against every regression in functionality that does not exist yet. For the baseline HTTP unit, functional, and real-service integration checks, see [the testing guide](docs/testing/baseline-http.md).
 
+## Synthetic data preparation
+
+For the authorized synthetic-only, atomic batch validation command and reproducible examples, see [the preparation guide](docs/data/preparacion-sintetica.md). It does not implement recommendations or authorize real data.
+
 ## Pull requests and CI
 
 Open a pull request from a branch in your fork to the upstream `main` branch and link the relevant issue. For a private upstream repository, your GitHub account needs fork and pull-request access from a maintainer.
