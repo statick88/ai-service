@@ -70,6 +70,8 @@ For the authorized synthetic-only, atomic batch validation command and reproduci
 
 The [approved academic design](docs/design/recomendador-academico.md) specifies a synthetic counting exercise and baseline for issue #4. The [nontrained academic CLI](docs/design/ejecucion-prototipo-academico.md) implements that exercise for issue #5 with an actual reproducible reference record. Neither defines an operational backend contract or trained model.
 
+For academic fixed-oracle conformity evaluation (not ML accuracy or generalization), see [the evaluation protocol](docs/design/evaluacion-academica.md).
+
 ## Pull requests and CI
 
 Open a pull request from a branch in your fork to the upstream `main` branch and link the relevant issue. For a private upstream repository, your GitHub account needs fork and pull-request access from a maintainer.
