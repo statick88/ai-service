@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "configuration": {
+    "baseline": "smallest_synthetic_product_uuid",
+    "design_version": "academic-count-v1",
+    "prototype": "highest_synthetic_order_record_count",
+    "tie_break": "canonical_uuid_ascending",
+    "trained": false,
+    "validation": "synthetic-snapshot-v1"
+  },
+  "cases": [
+    {
+      "id": "original",
+      "input": {
+        "products": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "name": "Synthetic product",
+            "category": "Synthetic"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "name": "Synthetic product",
+            "category": "Synthetic"
+          }
+        ],
+        "orders": [
+          {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "product_id": "00000000-0000-4000-8000-000000000001",
+            "quantity": 1
+          }
+        ],
+        "distributions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000004",
+            "order_id": "00000000-0000-4000-8000-000000000003",
+            "status": "pending"
+          }
+        ]
+      },
+      "expect": {
+        "exit_code": 0,
+        "prototype": {
+          "status": "candidate",
+          "product_id": "00000000-0000-4000-8000-000000000001",
+          "order_record_count": 1,
+          "reason": "highest_synthetic_order_record_count"
+        },
+        "baseline": {
+          "status": "candidate",
+          "product_id": "00000000-0000-4000-8000-000000000001",
+          "order_record_count": 1,
+          "reason": "smallest_synthetic_product_uuid"
+        }
+      }
+    },
+    {
+      "id": "p2",
+      "input": {
+        "products": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "name": "Synthetic product",
+            "category": "Synthetic"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "name": "Synthetic product",
+            "category": "Synthetic"
+          }
+        ],
+        "orders": [
+          {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "product_id": "00000000-0000-4000-8000-000000000002",
+            "quantity": 1
+          }
+        ],
+        "distributions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000004",
+            "order_id": "00000000-0000-4000-8000-000000000003",
+            "status": "pending"
+          }
+        ]
+      },
+      "expect": {
+        "exit_code": 0,
+        "prototype": {
+          "status": "candidate",
+          "product_id": "00000000-0000-4000-8000-000000000002",
+          "order_record_count": 1,
+          "reason": "highest_synthetic_order_record_count"
+        },
+        "baseline": {
+          "status": "candidate",
+          "product_id": "00000000-0000-4000-8000-000000000001",
+          "order_record_count": 0,
+          "reason": "smallest_synthetic_product_uuid"
+        }
+      }
+    },
+    {
+      "id": "tie",
+      "input": {
+        "products": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "name": "Synthetic product",
+            "category": "Synthetic"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "name": "Synthetic product",
+            "category": "Synthetic"
+          }
+        ],
+        "orders": [
+          {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "product_id": "00000000-0000-4000-8000-000000000001",
+            "quantity": 1
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000005",
+            "product_id": "00000000-0000-4000-8000-000000000002",
+            "quantity": 1
+          }
+        ],
+        "distributions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000004",
+            "order_id": "00000000-0000-4000-8000-000000000003",
+            "status": "pending"
+          }
+        ]
+      },
+      "expect": {
+        "exit_code": 0,
+        "prototype": {
+          "status": "candidate",
+          "product_id": "00000000-0000-4000-8000-000000000001",
+          "order_record_count": 1,
+          "reason": "highest_synthetic_order_record_count"
+        },
+        "baseline": {
+          "status": "candidate",
+          "product_id": "00000000-0000-4000-8000-000000000001",
+          "order_record_count": 1,
+          "reason": "smallest_synthetic_product_uuid"
+        }
+      }
+    },
+    {
+      "id": "empty",
+      "input": {
+        "products": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "name": "Synthetic product",
+            "category": "Synthetic"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "name": "Synthetic product",
+            "category": "Synthetic"
+          }
+        ],
+        "orders": [],
+        "distributions": []
+      },
+      "expect": {
+        "exit_code": 0,
+        "prototype": {
+          "status": "abstain",
+          "product_id": null,
+          "order_record_count": null,
+          "reason": "no_order_records"
+        },
+        "baseline": {
+          "status": "abstain",
+          "product_id": null,
+          "order_record_count": null,
+          "reason": "no_order_records"
+        }
+      }
+    },
+    {
+      "id": "invalid",
+      "input": {
+        "products": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "name": " ",
+            "category": "Synthetic"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "name": "Synthetic product",
+            "category": "Synthetic"
+          }
+        ],
+        "orders": [
+          {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "product_id": "00000000-0000-4000-8000-000000000001",
+            "quantity": 0
+          }
+        ],
+        "distributions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000004",
+            "order_id": "00000000-0000-4000-8000-000000000003",
+            "status": "pending"
+          }
+        ]
+      },
+      "expect": {
+        "exit_code": 1,
+        "errors": [
+          "products[0].name: expected nonblank text of at most 160 characters",
+          "orders[0].quantity: expected integer between 1 and 2147483647"
+        ]
+      }
+    }
+  ]
+}
