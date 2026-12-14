@@ -68,6 +68,8 @@ The check runs Ruff, strict mypy, and pytest. It verifies this baseline; it is n
 
 For the authorized synthetic-only, atomic batch validation command and reproducible examples, see [the preparation guide](docs/data/preparacion-sintetica.md). It does not implement recommendations or authorize real data.
 
+The [approved academic design](docs/design/recomendador-academico.md) specifies a synthetic counting exercise and baseline for issue #4. It is documentation only, not an implemented recommender or an operational backend contract.
+
 ## Pull requests and CI
 
 Open a pull request from a branch in your fork to the upstream `main` branch and link the relevant issue. For a private upstream repository, your GitHub account needs fork and pull-request access from a maintainer.
