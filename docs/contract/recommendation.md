@@ -4,9 +4,9 @@ Este documento responde a [ai-service#11](https://github.com/statick88/ai-servic
 
 ## Estado actual verificable
 
-El único contrato HTTP publicado por este servicio es `GET /health`, que responde `200` con `{"status":"ok"}`. El [README](../../README.md) declara que recomendaciones, modelos, datasets e integración con NestJS no forman parte de la línea base actual.
+El servicio conserva `GET /health`, que responde `200` con `{"status":"ok"}`, y expone el [contrato HTTP académico local](academic-api.md) `POST /academic/prototype`. Esta demostración sintética no entrenada no define el contrato operativo de recomendaciones ni un consumidor backend acordado; este documento mantiene pendientes esas decisiones.
 
-Por tanto, **no existe todavía un contrato de entrada, salida o explicación para recomendaciones**. Ningún consumidor debe inferir un endpoint, una forma JSON, una métrica, un ranking o una explicación disponibles a partir de este documento.
+Por tanto, **no existe todavía un contrato operativo de entrada, salida o explicación para recomendaciones de abastecimiento**. Ningún consumidor debe inferir un endpoint, una forma JSON, una métrica, un ranking o una explicación disponibles a partir de este documento.
 
 ## Hechos documentados que podrían requerir decisión posterior
 

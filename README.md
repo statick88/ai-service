@@ -1,6 +1,6 @@
 # AI Service
 
-This repository provides the Proyecto Integrador recommendation-service baseline: a FastAPI container with only `GET /health`. It returns exactly `{"status":"ok"}`. Recommendations, models, datasets, BI calculations, and NestJS integration are not part of this baseline.
+This repository provides a FastAPI service with `GET /health` (exactly `{"status":"ok"}`) and a local, synthetic-only `POST /academic/prototype` demonstration. Operational recommendations, trained models, real datasets, BI calculations, and NestJS integration are not part of this baseline.
 
 ## Quick start from a fork
 
@@ -71,6 +71,8 @@ For the authorized synthetic-only, atomic batch validation command and reproduci
 The [approved academic design](docs/design/recomendador-academico.md) specifies a synthetic counting exercise and baseline for issue #4. The [nontrained academic CLI](docs/design/ejecucion-prototipo-academico.md) implements that exercise for issue #5 with an actual reproducible reference record. Neither defines an operational backend contract or trained model.
 
 For academic fixed-oracle conformity evaluation (not ML accuracy or generalization), see [the evaluation protocol](docs/design/evaluacion-academica.md).
+
+The [local academic HTTP contract](docs/contract/academic-api.md) exposes the nontrained exercise only; it is not an agreed operational backend contract. Use synthetic fixtures and loopback only.
 
 ## Pull requests and CI
 
