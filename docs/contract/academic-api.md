@@ -4,7 +4,7 @@ Contrato técnico aprobado de [#7](https://github.com/statick88/ai-service/issue
 [aclaración de alcance](https://github.com/statick88/ai-service/issues/7#issuecomment-7724746037).
 `POST /academic/prototype` ejecuta el prototipo **no entrenado** de #5 sobre snapshots
 sintéticos. No es contrato operativo de abastecimiento ni acuerdo con un consumidor backend operativo.
-El [acuerdo académico local #8](academic-consumer.md) es separado; su implementación y evidencia permanecen pendientes.
+El [acuerdo académico local #8](academic-consumer.md) es separado; incluye pruebas SELF reportadas por backend; su aceptación final y entrega permanecen pendientes.
 
 ## Entrada y respuesta
 
