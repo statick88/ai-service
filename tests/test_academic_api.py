@@ -66,6 +66,44 @@ def test_malformed_json_is_local_generic_error(client: TestClient, raw: bytes) -
     assert_error(response, 422, ["invalid_json"])
 
 
+@pytest.mark.parametrize(
+    ("quantity", "malformed", "expected"),
+    [
+        (0, None, b'{"errors":["orders[0].quantity: expected integer between 1 and 2147483647"]}'),
+        (None, b'{"orders":', b'{"errors":["invalid_json"]}'),
+    ],
+)
+def test_rejected_public_input_never_reaches_record(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, quantity: int | None,
+    malformed: bytes | None, expected: bytes,
+) -> None:
+    calls = 0
+
+    def fail_if_called(_batch: object) -> dict[str, object]:
+        nonlocal calls
+        calls += 1
+        raise AssertionError("record must not receive rejected input")
+
+    monkeypatch.setattr("app.academic_api.record", fail_if_called)
+    path = FIXTURES / "prepare-valid.json"
+    before = path.read_bytes()
+    payload = json.loads(before)
+    if quantity is not None:
+        payload["orders"][0]["quantity"] = quantity
+    original = copy.deepcopy(payload)
+    content = malformed if malformed is not None else json.dumps(payload).encode()
+
+    response = client.post(
+        "/academic/prototype", content=content, headers={"content-type": "application/json"},
+    )
+
+    assert response.status_code == 422
+    assert response.headers["content-type"] == "application/json"
+    assert response.content == expected
+    assert calls == 0
+    assert payload == original and path.read_bytes() == before
+
+
 def test_empty_orders_returns_both_existing_abstentions(client: TestClient) -> None:
     payload = json.loads((FIXTURES / "prepare-valid.json").read_text())
     payload["orders"], payload["distributions"] = [], []
