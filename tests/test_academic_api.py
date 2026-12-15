@@ -31,6 +31,23 @@ def assert_error(response: Response, code: int, errors: list[str]) -> None:
     assert "traceback" not in response.text.lower()
 
 
+@pytest.fixture
+def rejected_record_canary(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    calls = 0
+    path = FIXTURES / "prepare-valid.json"
+    before = path.read_bytes()
+
+    def fail_if_called(_batch: object) -> dict[str, object]:
+        nonlocal calls
+        calls += 1
+        raise AssertionError("record must not receive rejected input")
+
+    monkeypatch.setattr("app.academic_api.record", fail_if_called)
+    yield
+    assert calls == 0
+    assert path.read_bytes() == before
+
+
 def test_valid_snapshot_returns_existing_nontrained_record(client: TestClient) -> None:
     path = FIXTURES / "prepare-valid.json"
     before = path.read_bytes()
@@ -44,8 +61,12 @@ def test_valid_snapshot_returns_existing_nontrained_record(client: TestClient) -
 
 
 @pytest.mark.parametrize("failure", ["quantity", "extra_field"])
-def test_structural_errors_never_reflect_body_values(client: TestClient, failure: str) -> None:
-    payload = json.loads((FIXTURES / "prepare-valid.json").read_text())
+def test_structural_errors_never_reflect_body_values(
+    client: TestClient, rejected_record_canary: None, failure: str,
+) -> None:
+    path = FIXTURES / "prepare-valid.json"
+    before = path.read_bytes()
+    payload = json.loads(before)
     payload["products"][0]["name"] = PAYLOAD_MARKER
     if failure == "quantity":
         payload["orders"][0]["quantity"] = 0
@@ -54,54 +75,21 @@ def test_structural_errors_never_reflect_body_values(client: TestClient, failure
         payload["products"][0]["private_note"] = PAYLOAD_MARKER
         errors = ["products[0]: expected fields category,id,name"]
     original = copy.deepcopy(payload)
-    assert_error(client.post("/academic/prototype", json=payload), 422, errors)
-    assert payload == original
+    response = client.post("/academic/prototype", json=payload)
+    assert_error(response, 422, errors)
+    assert response.content == f'{{"errors":["{errors[0]}"]}}'.encode()
+    assert payload == original and path.read_bytes() == before
 
 
 @pytest.mark.parametrize("raw", [b'{"value":"PAYLOAD_VALUE_MUST_NOT_APPEAR_IN_ERRORS",}', b"\xff"])
-def test_malformed_json_is_local_generic_error(client: TestClient, raw: bytes) -> None:
+def test_malformed_json_is_local_generic_error(
+    client: TestClient, rejected_record_canary: None, raw: bytes,
+) -> None:
     response = client.post(
         "/academic/prototype", content=raw, headers={"content-type": "application/json"},
     )
     assert_error(response, 422, ["invalid_json"])
-
-
-@pytest.mark.parametrize(
-    ("quantity", "malformed", "expected"),
-    [
-        (0, None, b'{"errors":["orders[0].quantity: expected integer between 1 and 2147483647"]}'),
-        (None, b'{"orders":', b'{"errors":["invalid_json"]}'),
-    ],
-)
-def test_rejected_public_input_never_reaches_record(
-    client: TestClient, monkeypatch: pytest.MonkeyPatch, quantity: int | None,
-    malformed: bytes | None, expected: bytes,
-) -> None:
-    calls = 0
-
-    def fail_if_called(_batch: object) -> dict[str, object]:
-        nonlocal calls
-        calls += 1
-        raise AssertionError("record must not receive rejected input")
-
-    monkeypatch.setattr("app.academic_api.record", fail_if_called)
-    path = FIXTURES / "prepare-valid.json"
-    before = path.read_bytes()
-    payload = json.loads(before)
-    if quantity is not None:
-        payload["orders"][0]["quantity"] = quantity
-    original = copy.deepcopy(payload)
-    content = malformed if malformed is not None else json.dumps(payload).encode()
-
-    response = client.post(
-        "/academic/prototype", content=content, headers={"content-type": "application/json"},
-    )
-
-    assert response.status_code == 422
-    assert response.headers["content-type"] == "application/json"
-    assert response.content == expected
-    assert calls == 0
-    assert payload == original and path.read_bytes() == before
+    assert response.content == b'{"errors":["invalid_json"]}'
 
 
 def test_empty_orders_returns_both_existing_abstentions(client: TestClient) -> None:
