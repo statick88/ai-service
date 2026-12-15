@@ -19,7 +19,8 @@ Aprobación humana: «Autorizar el consumidor académico y sus pruebas» (centra
 
 Cada ejecución requiere ownership y runner/red/setup documentados, no un Compose padre
 ni localhost compartido por inferencia. El backend reporta ownership de ambos contenedores
-C1 y su cleanup; AI no inicia recursos ni accede al filesystem backend.
+C1 y su cleanup; el estado coordinado actual conserva ese owner para ambos contenedores
+C1 corregidos. AI no inicia recursos ni accede al filesystem backend.
 La ruta final está aprobada: un verificador del owner backend, sobre su workspace,
 lee docs/ODD AI exclusivamente en GitHub público con repositorio y commit completo fijados.
 Una denegación o herramienta/verificador no disponible detiene ese paso, sin retry ni sustitución.
@@ -31,18 +32,20 @@ Destino fijo del harness local, nunca derivado del payload. Petición
 Deadline **2000 ms**, sin redirects ni retries; es un parámetro de prueba, no garantía operativa.
 No leer archivos `.env`, datos reales, tokens o claves; usar únicamente canarios sintéticos.
 
-La fachada usa `kind`. La aprobación fija outcomes y semántica, no una clave JSON
-literal `status`: esa ilustración anterior de este documento fue incorrecta.
+El pin coordinado vigente usa `status`, alineado al proveedor corregido que reporta
+el owner backend. La aprobación original fijó outcomes y semántica; esta clave es la
+concreción coordinada actual, no una atribución retroactiva de un literal al humano.
+La versión anterior `864d82c` con `kind` permanece en el historial, no se reescribe.
 Los campos `prototype.status` y `baseline.status` del productor permanecen intactos.
 
 | Observación | Resultado del consumidor |
 |---|---|
-| HTTP200, registro completo válido, candidato | `{"kind":"ok","record":<registro validado>}` |
-| HTTP200, registro válido con ambos métodos abstain | `{"kind":"abstain","record":<registro validado>}` |
-| HTTP422 | `{"kind":"invalid_input"}` |
-| Deadline agotado | `{"kind":"timeout"}` |
-| Fallo de conexión o HTTP5xx | `{"kind":"unavailable"}` |
-| HTTP200 con JSON/esquema incompatible, o status inesperado | `{"kind":"invalid_response"}` |
+| HTTP200, registro completo válido, candidato | `{"status":"ok","record":<registro validado>}` |
+| HTTP200, registro válido con ambos métodos abstain | `{"status":"abstain","record":<registro validado>}` |
+| HTTP422 | `{"status":"invalid_input"}` |
+| Deadline agotado | `{"status":"timeout"}` |
+| Fallo de conexión o HTTP5xx | `{"status":"unavailable"}` |
+| HTTP200 con JSON/esquema incompatible, o status inesperado | `{"status":"invalid_response"}` |
 
 Validar el registro **entero** antes de devolver record: configuración `trained:false`,
 entrada correspondiente al snapshot enviado, prototype y baseline completos con sus
@@ -74,9 +77,10 @@ curl, un fetch genérico fuera de Nest o stubs no lo sustituyen. C2 usa servidor
 locales propios para fallos y registros observados sin secretos; no confundirlos con
 fallos reales del servicio Python. No reutilizar CI inbound Nest/PG como prueba de esta integración.
 
-## Pruebas SELF reportadas por el owner backend
+## Pruebas SELF históricas reportadas por el owner backend
 
-Estas observaciones son del owner, no una ejecución nueva de AI ni un veredicto independiente:
+Estas observaciones corresponden al candidato histórico indicado por sus blobs e imágenes,
+no al working tree corregido posterior. No son una ejecución nueva de AI ni un veredicto independiente:
 
 - Job58: exit0, 3/3 C1 en 6.347s; provider real en NestTestingModule → Python real,
   fixture original/registro completo, abstención y cuerpo inválido. Logs Python POST200/200/422,
@@ -102,7 +106,38 @@ Estas observaciones son del owner, no una ejecución nueva de AI ni un veredicto
   Job58 fue la primera ejecución efectiva de ese target C1.
   No se afirma HTTP500 real: los fallos controlados del consumidor siguen en C2.
 
-Faltan fuente/recibo/runner finales publicados del backend, CI y adjudicación conjunta.
+## Estado del cliente corregido, todavía sin C1 actual
+
+El owner reporta working tree con fachada `status` directa, sin adapter/remap ni
+`expectedMethods`, ordenamiento de UUID, acumulación de counts o selección de winner.
+El cliente valida esquema/config/input/PK-FK y los objetos de ambos métodos, no recalcula
+el algoritmo del productor. Baseline count0, abstención y privacidad permanecen cubiertos.
+
+- Provider blob `f43cd1a11059551e31f9d3ed053df523b3545b8d`; test
+  `8abd1630c5f1cbbb2f00ebb08dbf19dbbc96f5aa`;
+  doc backend `cb4d748660c3775af2c0374ee65044cac367f872`.
+- RED63: 21 fallos por el cambio kind/status sobre la implementación anterior.
+  GREEN64: exit0, foco21/21, full126/14 suites, lint/types/Nestbuild PASS y cleanup propio.
+- Son pruebas SELF de ese working tree: aún faltan su commit completo corregido,
+  imagen y ejecución C1 actuales. No rebautizar job58 o sus imágenes como prueba corregida.
+- Runner existente: `test:ci=jest --runInBand`, Jest/ts-jest compila TS real;
+  `ACADEMIC_REAL_PYTHON=1` selecciona los tres casos del testfile ya existente.
+  No se presupone dist precompilado ni un CLI nuevo.
+
+Antes de cualquier build C1, el owner debe acreditar contexto allowlisted derivado del
+Dockerfile con archivos públicos del ref exacto. Revisar nombres para excluir rutas privadas
+antes de leer contenido: nunca enviar raíz de worktree, archivo Git completo, archivos env,
+keys o secretos al daemon. Si no se acredita el contexto seguro, detener ese paso.
+El runtime existente de Python157 no cambia; sin Compose development, binds o puertos host.
+Node comparte solo el namespace del FULL CID Python owned, en el mismo daemon confirmado
+por ese ID, sin scans/hostnetwork/privilegios ni mounts del socket Docker.
+Mantener readonly/capdrop/límites; no ampliar privilegios o guards para hacer pasar el harness.
+El owner backend cierra Node antes de limpiar el namespace Python por sus CIDs creados.
+
+La entrega backend sigue la nueva elección humana feature-branch-chain con tracker Draft:
+childs revisables dentro de feature, sin integrar default hasta cliente y seguridad completos,
+C1/C2 actuales, CI y un único veredicto independiente final. No inferir esa estrategia de #6.
+Faltan fuentes/recibo final publicados, CI y adjudicación conjunta.
 No leer logs temporales ajenos ni inventar comandos desde estos datos resumidos.
 
 ## Recibo pinneado y gates de aceptación final
@@ -120,7 +155,8 @@ Registrar antes de declarar cumplimiento:
 6. Integración/CI/postmerge de ambos lados antes de cerrar #8; Project queda central.
 
 Estado actual: API7 de referencia en AI `157f375b81b9b505e5651d8a8f76e59e2a47361c`.
-Implementación y C1/C2 tienen evidencia SELF reportada arriba. Commits finales/CI publicados,
+Hay C1/C2 SELF históricos y C2 del cliente corregido separados arriba; C1 corregido pendiente.
+Commits finales/CI publicados,
 veredicto independiente, integración/postmerge y cierre/Project de #8: **PENDIENTES**.
 Risk:item2 para validación de respuesta remota/confidencialidad; el dueño del diff ejecutable
 debe assess con escalate2/RDDoff, sin lifecycle. No duplicar verificador de documentos ni
