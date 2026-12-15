@@ -74,6 +74,8 @@ For academic fixed-oracle conformity evaluation (not ML accuracy or generalizati
 
 The [local academic HTTP contract](docs/contract/academic-api.md) exposes the nontrained exercise only; it is not an agreed operational backend contract. Use synthetic fixtures and loopback only.
 
+The [approved local Nest consumer agreement](docs/contract/academic-consumer.md) defines the synthetic-only integration for issue #8. Backend implementation, real Nest-to-Python evidence and final verification remain pending; this is not an operational consumer contract or SLA.
+
 ## Pull requests and CI
 
 Open a pull request from a branch in your fork to the upstream `main` branch and link the relevant issue. For a private upstream repository, your GitHub account needs fork and pull-request access from a maintainer.
